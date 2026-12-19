@@ -1,6 +1,6 @@
 # Academic Research Skills for Claude Code
 
-[![Version](https://img.shields.io/badge/version-v3.23.6-blue)](https://github.com/pouriamrt/academic-research-skills)
+[![Version](https://img.shields.io/badge/version-v3.23.7-blue)](https://github.com/pouriamrt/academic-research-skills)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
 
 A Claude Code plugin covering the full academic research lifecycle — from literature review and study screening through experimentation, statistical analysis, paper writing, peer review, and publication. **9 skills, 65 agents, 20 handoff schemas + 6 claim-audit schemas**, full pipeline orchestration with PRISMA-trAIce + RAISE compliance gates, reviewer + writer/evaluator sprint contracts, opt-in L3 claim ↔ reference faithfulness audit gate (v3.18.0 #103), passport reset boundary for long-running sessions, three-layer citation locator, temporal verification (v3.18.0 #135), Phase Boundary protocol (v3.18.0 #133), cross-index triangulation (v3.18.0 #102), and collaboration depth observer. **v3.17.0 runs the pipeline unattended by default — set `ARS_INTERACTIVE=1` to restore prompts.** English-only output. New `/ars-mark-read`, `/ars-unmark-read`, `/ars-reviewer` plugin commands. Experiment skills integrate with the [superpowers](https://github.com/obra/superpowers) plugin for disciplined, test-driven code development.
@@ -477,7 +477,7 @@ Four experiment skills (22 agents total) auto-detected from the methodology blue
 
 **Optional cross-model verification:** set `ARS_CROSS_MODEL` to use GPT-5.4 Pro or Gemini 3.1 Pro as an independent second reviewer.
 
-### Academic Pipeline (v3.23.6; suite-version-pinned, auto-by-default)
+### Academic Pipeline (v3.23.7; suite-version-pinned, auto-by-default)
 
 Pipeline orchestrator with integrity verification, compliance, sprint-contract gates, two-stage review, experiment re-entry, Socratic coaching, passport reset boundary, and collaboration evaluation:
 
@@ -622,6 +622,10 @@ https://github.com/Imbad0202/academic-research-skills
 
 Only the three most recent releases are summarized here. The full release history is in [CHANGELOG.md](CHANGELOG.md).
 
+### v3.23.7 (2026-12-18) — Upstream sync: f1300aba → 0fff1c6a (Better BibTeX JSON import, two revision rules)
+
+Merges 2 upstream commits (Imbad0202 `f1300aba` → `0fff1c6a`) onto the fork's v3.23.6 baseline. **Adopted:** the Zotero adapter reads a Better BibTeX JSON export, which is an object with an `items` array, as well as a bare array (#1297); `academic-paper` gets two Anti-Patterns rows: side findings get no conclusions of their own when a passage is tightened, and a defect is reported only with the two texts that conflict (#1244). Nothing was left out.
+
 ### v3.23.6 (2026-12-18) — Upstream sync: 83c2308 → f1300aba (DOI registration checks, claim-source error section, short manuscript edits)
 
 Merges 72 upstream commits (Imbad0202 `83c2308` → `f1300aba`, upstream v3.24.5 and v3.24.6) onto the fork's v3.23.5 baseline. **Adopted:** the citation gate checks which agency registered a DOI (#1232); an unusable index response counts as unavailable, not as a miss (#1184); a reference that no lookup finds is `UNVERIFIABLE`, and `FABRICATED` needs positive evidence (#1271); claim-source errors get their own report section (#1241); style checks wait until the citation style is known (#1240); a request to edit one part of a manuscript goes to `revision` mode (#1260); an opt-in retraction check reads a DOI list the user writes (#1108); Gemini 4 Neon replaces Gemini 4 Argon (#1235), and GPT-6.3 Astra is the recommended OpenAI model (#1263); PDF and guard-launcher repairs. **Not merged:** translated READMEs and setup docs, the APA × zh-TW eval case, and the Chinese-document LaTeX examples.
@@ -629,7 +633,3 @@ Merges 72 upstream commits (Imbad0202 `83c2308` → `f1300aba`, upstream v3.24.5
 ### v3.23.5 (2026-11-23) — Falsifiability and source-independence checks (ideas from allenai/asta-theorizer)
 
 Fork feature release. Ideas from the Asta Theorizer paper (Jansen et al., ACL 2026) are paraphrased into four prompt surfaces; no text or code is copied. `synthesis_agent` counts a source toward "3+ sources agree" only when the finding is its own: a result restated from a cited work is traced to the original and counted once. Both Devil's Advocate agents ask for the observation that would falsify a claim and report a claim no result could contradict as vacuous. The theoretical paper template's Propositions table gains Scope, Conflicting / unaccounted-for evidence, and Falsifier columns. The #670 reviewer detection hash is re-pinned for the Devil's Advocate change.
-
-### v3.23.4 (2026-11-23) — Upstream sync: 93d472e → 83c2308 (exact-title Tier 0 rule, preserved reference entries keep the target format)
-
-Merges 5 upstream commits (Imbad0202 `93d472e` → `83c2308`) onto the fork's v3.23.3 baseline. **Adopted:** Tier 0 title search accepts a candidate only on an exact normalized title, and a DOI hit also needs an exact title and the first author's family name (#1146); the OpenAlex, Crossref and arXiv protocols describe the same rule (#1148); a reference-list entry the formatter keeps for an incoming mismatch still has to follow the target format (#1161). **Kept the fork's text:** the resume/compact announce line, which already names the plugin agents with hyphens (#1168); upstream's longer wording would exceed the fork's 700-character announce budget. **Not merged:** the translated README usage examples (#1176); the fork stays English-only.

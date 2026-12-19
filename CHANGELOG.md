@@ -14,7 +14,7 @@ All notable changes to this project will be documented in this file.
 >
 > The blockquote directly under a release heading is that release's one-paragraph summary. Those summaries lived in `README.md` until 2026-09-15 and were moved here verbatim; `README.md` now keeps only the three most recent.
 
-## [Unreleased]
+## [3.23.7] - 2026-12-18 — Upstream sync: f1300aba → 0fff1c6a (Better BibTeX JSON import, two revision rules)
 
 ### Upstream sync: `f1300aba` → `0fff1c6a` (2 commits)
 
@@ -67,6 +67,8 @@ under `[3.24.6]`, `[3.24.5]` and `Unreleased upstream changes after 3.24.6 (thro
 - `THIRD_PARTY.md` credits Jansen et al., ACL 2026. Ideas paraphrased; no text or code copied.
 
 ## [3.23.4] - 2026-11-23 — Upstream sync: 93d472e → 83c2308 (exact-title Tier 0 rule, preserved reference entries keep the target format)
+
+> Merges 5 upstream commits (Imbad0202 `93d472e` → `83c2308`) onto the fork's v3.23.3 baseline. **Adopted:** Tier 0 title search accepts a candidate only on an exact normalized title, and a DOI hit also needs an exact title and the first author's family name (#1146); the OpenAlex, Crossref and arXiv protocols describe the same rule (#1148); a reference-list entry the formatter keeps for an incoming mismatch still has to follow the target format (#1161). **Kept the fork's text:** the resume/compact announce line, which already names the plugin agents with hyphens (#1168); upstream's longer wording would exceed the fork's 700-character announce budget. **Not merged:** the translated README usage examples (#1176); the fork stays English-only.
 
 ### Upstream sync: `93d472e` → `83c2308` (5 commits)
 

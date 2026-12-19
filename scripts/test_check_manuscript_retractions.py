@@ -291,7 +291,7 @@ def test_stale_after_is_the_revalidation_window_after_the_check_time(tmp_path, m
 
     monkeypatch.setattr(cmr, "resolve_retraction_signal", spy)
     _, factory = make_clients(OA, CR)
-    now = cmr.datetime(2026, 1, 1, tzinfo=cmr.timezone.utc)
+    now = cmr.datetime(2026, 1, 1, tzinfo=cmr.UTC)
     cmr.build_report(write_list(tmp_path, f"{CLEAN}\n"), factory, now=now)
     expected = now + cmr.timedelta(days=cmr.CACHE_REVALIDATE_DAYS)
     assert seen["checked_at"] == "2026-01-01T00:00:00Z"

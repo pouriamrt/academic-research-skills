@@ -47,7 +47,13 @@ from pathlib import Path
 if __package__ in (None, ""):  # pragma: no cover - direct CLI invocation
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from scripts._located_tokens import (
+from scripts._located_tokens import (  # noqa: F401  (names re-exported for callers, #1244)
+    ANCHOR_MARKER_RE,
+    AUTHOR_YEAR_RE,
+    COMMENT_RE,
+    NUMBER_RE,
+    REF_MARKER_RE,
+    SQUARE_CITATION_RE,
     extract_citation_tokens,
     extract_numbers,
     extract_numbers_signed,

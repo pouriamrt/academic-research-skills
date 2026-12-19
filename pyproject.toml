@@ -33,6 +33,9 @@ select = ["E4", "E7", "E9", "F", "I", "RUF100", "UP"]
 # rewrites could break them; E731 is upstream style. Not rewritten here, so each sync
 # takes upstream's files as they are.
 "sr-screener/scripts/*" = ["UP", "E731"]
+# Byte-pinned as FROZEN_RUNTIME_SHA256 in check_tortured_phrase_screening_integration.py,
+# so the loop variable that shadows dataclasses.field stays (flagged since ruff 0.17).
+"scripts/tortured_phrase_screening.py" = ["F402"]
 
 [tool.ruff.format]
 # Pin LF explicitly rather than relying on ruff's default of "auto".

@@ -72,7 +72,8 @@ NOCITE_RULE = (
 )
 
 DOCX_BASIC_BULLET = (
-    "- Use Pandoc command: `pandoc input.md -o output.docx --reference-doc=template.docx`"
+    "- If Pandoc is available, generate the `.docx` file directly: `pandoc input.md "
+    "-o output.docx --reference-doc=template.docx --resource-path=figures/`"
 )
 DOCX_COMMANDS_LINE = "- DOCX: `pandoc paper.md -o paper.docx --reference-doc=template.docx`"
 BASIC_PANDOC = "pandoc paper.md -o paper.docx --reference-doc=template.docx"
@@ -176,7 +177,9 @@ def test_latex_retains_uncited_entries_in_converted_list_order() -> None:
 
 def test_docx_uses_basic_conversion_for_phase_7_markdown() -> None:
     text = FORMATTER.read_text(encoding="utf-8")
-    docx_format = text.split("### 3. DOCX (via Pandoc when available)\n", 1)[1]
+    docx_format = text.split(
+        "### 3. DOCX (via Pandoc when available, instructions otherwise)\n", 1
+    )[1]
     docx_format = docx_format.split("\n### ", 1)[0]
     assert DOCX_BASIC_BULLET in docx_format.splitlines()
     assert "nocite" not in docx_format

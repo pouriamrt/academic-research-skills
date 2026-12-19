@@ -85,7 +85,7 @@ def test_stage5_output_follows_formatter_pdf_route() -> None:
 def _protocol_pdf_step(text: str) -> str:
     return _between(
         text,
-        "4. Only when a PDF was asked for, convert to LaTeX and compile PDF:\n",
+        "4. Only when a PDF was asked for (always in AUTO mode), convert to LaTeX and compile PDF:\n",
         "\n5. Terminal acknowledgement",
     )
 

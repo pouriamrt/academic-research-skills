@@ -70,7 +70,7 @@ See the [Quick Reference Card](docs/QUICK_REFERENCE.md) for a full "I want to X 
 
 - [Claude Code](https://docs.claude.com/en/docs/claude-code/setup) (latest; plugin packaging requires recent versions)
 - `ANTHROPIC_API_KEY` exported, or set on first `claude` run
-- *Optional:* Pandoc for DOCX (via Pandoc when available); Markdown + instructions otherwise. Tectonic + Source Han Serif TC for APA 7.0 PDF. Markdown output works without either.
+- *Optional:* Pandoc for DOCX (via Pandoc when available), tectonic for APA 7.0 PDF; Markdown output works without either. Papers containing CJK text also need a [CJK font](docs/SETUP.md) for PDF output.
 - *Optional (real Python):* needed only for the write-scope guard and a few opt-in commands; the core skills are prompt-driven. Details, including the Windows notes on Git Bash and the Microsoft Store Python stub, are in [docs/SETUP.md § Python (optional)](docs/SETUP.md#python-optional).
 
 > **Which controls are active in *your* install channel?** Availability varies by install channel. See the per-channel map: [docs/CONTROL_AVAILABILITY.md](docs/CONTROL_AVAILABILITY.md).
@@ -86,13 +86,13 @@ See the [Quick Reference Card](docs/QUICK_REFERENCE.md) for a full "I want to X 
 
 **Verify it works:** run `/ars-plan` and describe a paper you're working on — ARS will start a Socratic dialogue to map out chapter structure. For a single-shot test instead, try `/ars-lit-review "your topic"`.
 
-**👉 [docs/SETUP.md](docs/SETUP.md)** — full guide: install Claude Code, set up API keys, optional Pandoc/tectonic for DOCX/PDF, cross-model verification (`ARS_CROSS_MODEL`), and six installation methods (Plugin for Claude Code / claude.ai / Claude Desktop, project skills, global skills, claude.ai Project, repo-cloned, Claude Science import).
+**👉 [docs/SETUP.md](docs/SETUP.md)** — full guide: install Claude Code, set up API keys, optional Pandoc/tectonic for DOCX/PDF, cross-model verification (`ARS_CROSS_MODEL`), five installation methods, numbered as in the guide (Method 0 Plugin for Claude Code / claude.ai / Claude Desktop, 1 project or global skills, 2 standalone repo clone, 3 Claude Cowork, 4 claude.ai Project or skill upload), and a note on existing Claude Science app imports and optional migration (Method 5).
 
 **👉 [docs/DATA_FLOWS.md](docs/DATA_FLOWS.md)** — what leaves your machine (bibliographic resolvers, optional consent-gated cross-model calls, the plugin update check), what is cached locally, for how long, and how to turn each path off.
 
 **👉 [docs/RISK_REGISTER.md](docs/RISK_REGISTER.md)** — the standing risks the suite knows about, which existing controls address each one, the evidence status behind those controls, and what remains open.
 
-**Using Claude Science?** The nine skills import directly: **Skills → Import from GitHub**, paste `https://github.com/pouriamrt/academic-research-skills`, **Preview**, then **Import** (requires v3.20.0+ of this fork — the importer reads the explicit skill paths in the marketplace manifest). Imports are point-in-time snapshots: re-import after ARS updates. Imported skills carry the ARS methodology (research / writing / review protocols); Claude Code-specific machinery — slash commands, hooks, subagent orchestration — does not transfer. See [docs/SETUP.md](docs/SETUP.md) Method 5 for details.
+**Used the standalone Claude Science app?** Anthropic ends access to that app on December 16, 2026 (January 8, 2027 for Enterprise). Claude Science continues inside Claude. If you imported the ARS skills into the app from GitHub, you can choose to bring them over at [claude.ai/move-claude-science](https://claude.ai/move-claude-science). On Team and Enterprise, an admin may need to allow it, and it may not yet be available for your organization. Anthropic's [migration FAQ](https://claude.com/docs/claude-science/migration-faq) lists GitHub imports among the custom skills that move. A moved skill keeps its instructions, and it may arrive turned off. ARS has not tested the move, or whether ARS loads or runs in Claude Science inside Claude. For a new install on claude.ai or Claude Desktop, use the account marketplace in [docs/SETUP.md](docs/SETUP.md) Method 0. Method 5 has the details.
 
 **Using Codex CLI?** Upstream maintains a sibling distribution at [`Imbad0202/academic-research-skills-codex`](https://github.com/Imbad0202/academic-research-skills-codex) — same workflow content, Codex-native packaging. Fork has not yet been ported to Codex.
 

@@ -26,9 +26,15 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, TypeGuard
 
 try:
+    from scripts._doi import DoiAuthorityUnavailable
+except ModuleNotFoundError:  # pragma: no cover - direct script path
+    from _doi import DoiAuthorityUnavailable
+
+try:
+    from _text_similarity import _fold_typographic, _normalize_title, exact_normalized_title
     from arxiv_client import ArxivUnavailable
     from citation_verification_summary import (
         STATUS_MATCHED,
@@ -41,7 +47,6 @@ try:
         SemanticScholarUnavailable,
         _resolve_arxiv_id_then_title,
         _resolve_doi_then_title,
-        queried_by_for,
         resolve_arxiv_detailed,
         resolve_doi_then_title_detailed,
         resolve_s2_detailed,
@@ -50,6 +55,7 @@ try:
     from openalex_client import OpenAlexUnavailable
     from verification_cache import stale_advisory_days
 except ImportError:  # pragma: no cover - dual-path import
+    from scripts._text_similarity import _fold_typographic, _normalize_title, exact_normalized_title
     from scripts.arxiv_client import ArxivUnavailable
     from scripts.citation_verification_summary import (
         STATUS_MATCHED,
@@ -62,7 +68,6 @@ except ImportError:  # pragma: no cover - dual-path import
         SemanticScholarUnavailable,
         _resolve_arxiv_id_then_title,
         _resolve_doi_then_title,
-        queried_by_for,
         resolve_arxiv_detailed,
         resolve_doi_then_title_detailed,
         resolve_s2_detailed,
@@ -97,7 +102,7 @@ def _resolve_cache_args(cache, revalidate_stale):
     return cache, revalidate_stale
 
 
-def _is_valid_ref_slug(ref_slug: Any) -> bool:
+def _is_valid_ref_slug(ref_slug: Any) -> TypeGuard[str]:
     """A ref_slug is valid iff it is a non-empty string: the summary schema
     requires ref_slug as a string, and an empty slug joins to no
     <!--ref:slug--> prose marker. Single definition so verify_citation (the
@@ -125,24 +130,24 @@ def _run_doi_then_title(
     resolver_name=None,
     cache=None,
     bypass_stale=False,
-) -> tuple[dict[str, Any], bool]:
+) -> tuple[dict[str, Any], bool, str | None]:
     """Run a doi-then-title resolver, mapping execution to a status outcome.
     Used by crossref / openalex (same flow + DOI key, different exception).
     The manual exemption is short-circuited upstream in verify_citation.
-    Returns (outcome, served_from_cache) — #541 cache-through routes via the
+    Returns (outcome, served_from_cache, match_source). #541 routes via the
     detailed contamination_signals wrapper (same cache keys, interoperable
     rows); cache=None is byte-equivalent to the historical live path."""
     try:
         if cache is not None:
-            unmatched, _mb, queried_by, from_cache = resolve_doi_then_title_detailed(
+            unmatched, matched_by, queried_by, from_cache = resolve_doi_then_title_detailed(
                 entry, client, resolver_name=resolver_name, cache=cache, bypass_stale=bypass_stale
             )
         else:
-            unmatched, _mb, queried_by = _resolve_doi_then_title(entry, client)
+            unmatched, matched_by, queried_by = _resolve_doi_then_title(entry, client)
             from_cache = False
     except unavailable_exc:
-        return _outcome(STATUS_UNREACHABLE, None), False
-    return _ran_outcome(unmatched, queried_by), from_cache
+        return _outcome(STATUS_UNREACHABLE, None), False, None
+    return _ran_outcome(unmatched, queried_by), from_cache, matched_by
 
 
 def _run_semantic_scholar(
@@ -151,21 +156,20 @@ def _run_semantic_scholar(
     *,
     cache=None,
     bypass_stale=False,
-) -> tuple[dict[str, Any], bool]:
-    """S2's lookup(entry) is a single entry-keyed call (DOI-first then title
-    internally). queried_by follows the has-an-id rule (C-V6(a)). The manual
-    exemption is short-circuited upstream in verify_citation."""
-    queried_by = queried_by_for(entry, id_field="doi")
+    require_match_source=False,
+) -> tuple[dict[str, Any], bool, str | None]:
+    """Run the entry-keyed S2 flow with the same match provenance on either path."""
     try:
-        if cache is not None:
-            unmatched, _mb, queried_by, from_cache = resolve_s2_detailed(
-                entry, client, cache=cache, bypass_stale=bypass_stale
-            )
-            return _ran_outcome(unmatched, queried_by), from_cache
-        matched = bool(client.lookup(entry).get("matched", False))
+        unmatched, matched_by, queried_by, from_cache = resolve_s2_detailed(
+            entry,
+            client,
+            cache=cache,
+            bypass_stale=bypass_stale,
+            require_match_source=require_match_source,
+        )
     except SemanticScholarUnavailable:
-        return _outcome(STATUS_UNREACHABLE, None), False
-    return _ran_outcome(not matched, queried_by), False
+        return _outcome(STATUS_UNREACHABLE, None), False, None
+    return _ran_outcome(unmatched, queried_by), from_cache, matched_by
 
 
 def _run_arxiv(
@@ -174,13 +178,13 @@ def _run_arxiv(
     *,
     cache=None,
     bypass_stale=False,
-) -> tuple[dict[str, Any], bool]:
+) -> tuple[dict[str, Any], bool, str | None]:
     """arXiv resolver is applicable only when the citation has an arXiv ID;
     otherwise it is skipped (not unmatched) per Delta 1 / spec line 119. The
     manual exemption is short-circuited upstream in verify_citation."""
     if not entry.get("arxiv_id"):
         # non-arXiv citation → not applicable
-        return _outcome(STATUS_SKIPPED, None), False
+        return _outcome(STATUS_SKIPPED, None), False, None
     try:
         if cache is not None:
             unmatched, _mb, queried_by, from_cache = resolve_arxiv_detailed(
@@ -190,8 +194,8 @@ def _run_arxiv(
             unmatched, _mb, queried_by = _resolve_arxiv_id_then_title(entry, client)
             from_cache = False
     except ArxivUnavailable:
-        return _outcome(STATUS_UNREACHABLE, None), False
-    return _ran_outcome(unmatched, queried_by), from_cache
+        return _outcome(STATUS_UNREACHABLE, None), False, None
+    return _ran_outcome(unmatched, queried_by), from_cache, None
 
 
 def _anchor_present(anchor: Any) -> bool:
@@ -203,6 +207,58 @@ def _anchor_present(anchor: Any) -> bool:
     if not isinstance(anchor, Mapping):
         return False
     return anchor.get("kind") in _ANCHOR_PRESENT_KINDS
+
+
+def _authority_evidence(entry: Mapping[str, Any], client: Any) -> dict[str, Any] | None:
+    doi = entry.get("doi")
+    if client is None or not isinstance(doi, str) or not doi.strip():
+        return None
+    doi = doi.strip()
+    evidence = {
+        "doi": doi,
+        "agency": None,
+        "reason": "registration_unavailable",
+        "index_doi_match": False,
+    }
+    try:
+        agency = client.registration_agency(doi)
+    except DoiAuthorityUnavailable:
+        return evidence
+    evidence["agency"] = agency
+    if agency is None:
+        evidence["reason"] = "doi_not_registered"
+    elif agency.casefold() == "crossref":
+        evidence["reason"] = "index_managed"
+    elif agency.casefold() not in ("datacite", "jalc"):
+        evidence["reason"] = "unsupported_agency"
+    else:
+        evidence["reason"] = _agency_binding(entry, client, doi, agency)
+    return evidence
+
+
+def _agency_binding(entry: Mapping[str, Any], client: Any, doi: str, agency: str) -> str:
+    try:
+        metadata = client.metadata(doi, agency)
+    except DoiAuthorityUnavailable:
+        return "metadata_unavailable"
+    if metadata is None:
+        return "metadata_unavailable"
+    title = entry.get("title") or ""
+    titles = [
+        candidate for candidate in metadata.titles if _normalize_title(_fold_typographic(candidate))
+    ]
+    if not _normalize_title(_fold_typographic(title)) or not titles:
+        return "metadata_unavailable"
+    if any(exact_normalized_title(title, candidate) for candidate in titles):
+        authors = entry.get("authors")
+        first = authors[0] if isinstance(authors, (list, tuple)) and authors else None
+        value = first.get("family") if isinstance(first, Mapping) else None
+        family = value.strip().casefold() if isinstance(value, str) else ""
+        if family and any(family == name.casefold() for name in metadata.first_author_families):
+            return "matched"
+        return "author_unconfirmed"
+    # Metadata may only contain a title in another language or script.
+    return "title_inconclusive"
 
 
 def verify_citation(
@@ -219,7 +275,7 @@ def verify_citation(
     `entry` carries citation_key, title, authors, year, source_pointer, optional
     doi / arxiv_id, obtained_via. `clients` is a mapping {crossref, openalex,
     semantic_scholar, arxiv} of resolver clients (injected so callers control
-    network / cache).
+    network / cache). The optional doi_authority client checks the full DOI.
 
     `ref_slug` is the writer-prose `<!--ref:slug-->` marker this citation renders
     under, supplied by the caller — never read off the corpus entry (same
@@ -261,6 +317,7 @@ def verify_citation(
             f"ref_slug must be a non-empty string (the writer-prose join key), "
             f"got {ref_slug!r}; corpus entries do not carry ref_slug (#332)"
         )
+    authority = None
     if entry.get("obtained_via") == "manual":
         # v3.7.3 manual exemption: no resolver runs — all four skipped (checked
         # once here rather than re-checked inside each resolver helper).
@@ -270,6 +327,7 @@ def verify_citation(
         }
         any_from_cache = False
     else:
+        authority = _authority_evidence(entry, clients.get("doi_authority"))
         ran = {
             "crossref": _run_doi_then_title(
                 entry,
@@ -288,22 +346,36 @@ def verify_citation(
                 bypass_stale=revalidate_stale,
             ),
             "semantic_scholar": _run_semantic_scholar(
-                entry, clients["semantic_scholar"], cache=cache, bypass_stale=revalidate_stale
+                entry,
+                clients["semantic_scholar"],
+                cache=cache,
+                bypass_stale=revalidate_stale,
+                require_match_source=authority is not None,
             ),
             "arxiv": _run_arxiv(
                 entry, clients["arxiv"], cache=cache, bypass_stale=revalidate_stale
             ),
         }
-        resolver_outcomes = {name: oc for name, (oc, _fc) in ran.items()}
-        any_from_cache = any(fc for _oc, fc in ran.values())
+        resolver_outcomes = {name: outcome for name, (outcome, _, _) in ran.items()}
+        any_from_cache = any(from_cache for _, from_cache, _ in ran.values())
+        if authority is not None:
+            s2_outcome, _, s2_source = ran["semantic_scholar"]
+            if s2_outcome["status"] == STATUS_MATCHED and s2_source in ("doi", "title"):
+                s2_outcome["matched_by"] = s2_source
+            authority["index_doi_match"] = any(
+                source == "doi" and outcome["status"] == STATUS_MATCHED
+                for outcome, _, source in ran.values()
+            )
     summary = {
         "citation_key": entry.get("citation_key"),
         "ref_slug": ref_slug,
-        "lookup_verified": reduce_lookup_verified(resolver_outcomes),
+        "lookup_verified": reduce_lookup_verified(resolver_outcomes, authority),
         "anchor_present": _anchor_present(anchor),
         "verification_timestamp": datetime.now(UTC).isoformat(),
         "resolver_outcomes": resolver_outcomes,
     }
+    if authority is not None:
+        summary["doi_authority"] = authority
     if cache is not None and any_from_cache:
         age = cache.entry_age_days(entry.get("citation_key"))
         if age is not None:

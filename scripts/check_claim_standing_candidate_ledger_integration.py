@@ -31,16 +31,16 @@ FIXTURES = (
 RESOLVER_HASHES = {
     Path(
         "scripts/semantic_scholar_client.py"
-    ): "9f974042e5897058de36c383483cdbd12b8433ceb3793687e1f45647490c319b",
+    ): "3b86570cb1c252774ac8659997bf33cd0513309b110d59419f4019465fe4c290",
     Path(
         "scripts/openalex_client.py"
-    ): "049a9f5ac018497b90ea126bcace68ef7f38879de3ba497d542949a64d287123",
+    ): "adcca40ba655a6d40a2ad9674f4742812946f07e1eb1e0d3d50c6c1e7d790b2b",
     Path(
         "scripts/crossref_client.py"
-    ): "78f6d5bc87517f285b86e330ab4aadc78905108d1923bd7748eef4683ebba722",
+    ): "899aaded99fe1ddb05b4cc074d3b076000eeea367963b06b61d3111f0a492acc",
     Path(
         "scripts/arxiv_client.py"
-    ): "0da0790e74592902cae679d846c71bdc89056783b7b3a7a352b7bbc4d0cf8e6f",
+    ): "dd0b3d765ccc38b2f0eb9c1b26edced6d7ee42edab8d424d7088b4528c6e9755",
 }
 ALLOWED_RUNTIME_DIRECT_IMPORTS = {
     "argparse",

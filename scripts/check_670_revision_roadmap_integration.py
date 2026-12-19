@@ -85,22 +85,30 @@ RUNTIME_HASHES = {
 # Re-pinned for the fork's asta-theorizer port (devils_advocate Dimension 1
 # adds a falsifiability question; a detection addition under the existing
 # severity classification, no score or output-grammar change).
+# Re-pinned for #1195 (ARS-Codex #52): each seat copies its own
+# Phase 1 criteria disclosure into the start of its Phase 2 Review Body, and the
+# methodology Phase 2E anchor line names the six anchor types; no detection,
+# severity, or score change.
+# Re-pinned for #1209 (devils_advocate's criterion table specifies plain
+# manuscript locations and absence notes without typed prefixes).
+# Re-pinned for #1215 (devils_advocate's Output Format says the template is
+# for standard mode; sprint reviews follow the Phase 2 grammar).
 DETECTION_HASHES = {
     Path(
         "academic-paper-reviewer/agents/eic_agent.md"
-    ): "ecba4b1d6cf502dea2128e6212fe6ec6a6952b64126980fa1dbbb90ba94e499a",
+    ): "ba3db34b8c5b2ec5795afa20b8015773719111f97421ac1b5d1a48a90365c66b",
     Path(
         "academic-paper-reviewer/agents/methodology_reviewer_agent.md"
-    ): "7369527eb99f1ca2a7351a338a4e7ef0df482d3fb516056d271a944eb7d6d8b9",
+    ): "571761bc68b4f75e7d6ff7a1a1baae6e0e5daaed9fc39785815ab369c01fa7e4",
     Path(
         "academic-paper-reviewer/agents/domain_reviewer_agent.md"
-    ): "5f09b9b348814370c14185d6266622766ef36ab0942a14809c077771f5cbc932",
+    ): "0dba1aed343bf134a9261e92037e99aab1af34aa81115193dc8a95aa587e23a0",
     Path(
         "academic-paper-reviewer/agents/perspective_reviewer_agent.md"
-    ): "a99386515c1e9e5b73e91f3f9cd62f6ec3660f03e229371ad53531fa165cf007",
+    ): "64302e367fd60868bc2be2e9f527f286bda88806003fcceb1fadd3b61d73e8ac",
     Path(
         "academic-paper-reviewer/agents/devils_advocate_reviewer_agent.md"
-    ): "d4fea642c7c614b1f047db98e841ac8331dd9777d6c8564806501b1274b09397",
+    ): "a6180b23996906d5067fa832233eff6d9bb30a56ecde68d1f23f822f283bea94",
     Path(
         "academic-paper-reviewer/templates/peer_review_report_template.md"
     ): "5da1f9d24d6e321cec5f38c13fa03fe23b9363b1842cb0d8111c5e39a810c7d1",

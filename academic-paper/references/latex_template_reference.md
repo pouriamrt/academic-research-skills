@@ -21,6 +21,14 @@ Used by `formatter_agent` for LaTeX output generation.
 \usepackage{url}                      % URL formatting
 \usepackage{float}                    % Figure placement
 
+% Only if the paper contains CJK text, choose an installed main font for the target OS
+% and an installed sans font for the target OS, then uncomment all three lines.
+% Replace <installed font> and <installed sans font> with those fonts
+% from "Chinese LaTeX Compilation Settings" in ../agents/formatter_agent.md.
+% \usepackage{xeCJK}
+% \setCJKmainfont{<installed font>}
+% \setCJKsansfont{<installed sans font>}
+
 % === Settings ===
 \doublespacing                        % APA requires double spacing
 \setlength{\parindent}{0.5in}         % First-line indent
@@ -110,8 +118,12 @@ When APA 7.0 format is requested, use the `apa7` document class instead of `arti
 % === Fonts (XeTeX) ===
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
-\usepackage{xeCJK}
-\setCJKmainfont{Source Han Serif TC VF}
+% Only if the paper contains CJK text, include both commands below in the preamble.
+% Replace <installed font> with an installed main font for the target OS
+% from "Chinese LaTeX Compilation Settings" in ../agents/formatter_agent.md,
+% then uncomment both lines.
+% \usepackage{xeCJK}
+% \setCJKmainfont{<installed font>}
 \setmonofont{Courier New}
 
 % === Additional packages ===

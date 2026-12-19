@@ -22,6 +22,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
+from scripts import _in_place_mutation_lock
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LINT = REPO_ROOT / "scripts" / "check_v3_6_8_cite_provenance_pipeline.py"
 TARGET = REPO_ROOT / "academic-pipeline" / "agents" / "pipeline_orchestrator_agent.md"
@@ -39,6 +43,17 @@ def _run_lint() -> subprocess.CompletedProcess[str]:
         check=False,
         encoding="utf-8",
     )
+
+
+@pytest.fixture(autouse=True)
+def _one_in_place_test_at_a_time():
+    """Serialize this file's tests with the other in-place editors (#1248)."""
+    with _in_place_mutation_lock.held():
+        yield
+
+
+def test_runs_under_the_in_place_lock() -> None:
+    _in_place_mutation_lock.assert_held()
 
 
 class _Snapshot:

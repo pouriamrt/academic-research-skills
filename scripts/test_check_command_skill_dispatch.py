@@ -136,8 +136,12 @@ def test_citation_grader_matches_only_core_skill_name():
     import yaml
 
     paths = sorted((REPO / "plugin-evals-citation-check").glob("*/graders/skill-fired.md"))
-    # Fork: 5, not upstream's 6; the zh-TW case 02 is not shipped (English-only).
-    assert len(paths) == 5
+    # Cases 01, 03–06, 09, and 10 ship a skill-fired grader. Fork: 7, not upstream's 8;
+    # the zh-TW case 02 is not shipped (English-only).
+    assert len(paths) == 7
+    assert {"09-numeric-authorsorted-unnamed", "10-ieee-same-source-twice"} <= {
+        path.parent.parent.name for path in paths
+    }
     for path in paths:
         grader = yaml.safe_load(path.read_text().split("---", 2)[1])
         pattern = grader["input_match"]

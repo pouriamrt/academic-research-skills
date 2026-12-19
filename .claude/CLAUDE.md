@@ -1,6 +1,6 @@
 # Academic Research Skills
 
-A suite of Claude Code skills for rigorous academic research, experimentation, statistical analysis, systematic-review screening, paper writing, peer review, and pipeline orchestration. 9 skills, 65 agents, 21 handoff schemas + passport schemas. Upstream is merged through v3.24.4 (`sr-screener`, run ledger, panel checks, author letter). Full history in `CHANGELOG.md`.
+A suite of Claude Code skills for rigorous academic research, experimentation, statistical analysis, systematic-review screening, paper writing, peer review, and pipeline orchestration. 9 skills, 65 agents, 21 handoff schemas + passport schemas. Upstream is merged through v3.24.6 (`sr-screener`, run ledger, panel checks, author letter). Full history in `CHANGELOG.md`.
 
 ## Skills Overview
 
@@ -186,5 +186,5 @@ Materials: Sprint Contract (Schema 20, v3.6.2+ for reviewers; Schema 20.1, v3.6.
 - **Suite version**: 3.23.5
 - **Last Updated**: 2026-11-23
 - **Author**: Pouria Mortezaagha
-- **Upstream**: Imbad0202 (merged through v3.24.4+ / commit 83c2308)
+- **Upstream**: Imbad0202 (merged through v3.24.6+ / commit f1300ab)
 - **License**: CC-BY-NC 4.0

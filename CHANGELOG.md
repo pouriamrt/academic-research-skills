@@ -14,7 +14,7 @@ All notable changes to this project will be documented in this file.
 >
 > The blockquote directly under a release heading is that release's one-paragraph summary. Those summaries lived in `README.md` until 2026-09-15 and were moved here verbatim; `README.md` now keeps only the three most recent.
 
-## [Unreleased]
+## [3.23.6] - 2026-12-18 — Upstream sync: 83c2308 → f1300aba (DOI registration checks, claim-source error section, short manuscript edits)
 
 ### Upstream sync: `83c2308` → `f1300aba` (72 commits, upstream v3.24.5 and v3.24.6)
 
@@ -34,7 +34,7 @@ under `[3.24.6]`, `[3.24.5]` and `Unreleased upstream changes after 3.24.6 (thro
   DOI list (#1108); formatter repairs for PDF builds, uncited entries and year position
   (#1187, #1192, #1193, #1194); author-letter, Devil's Advocate and E4 prompt repairs.
 - **Adopted, models and tooling:** Gemini 4 Neon replaces Gemini 4 Argon, which Google
-  retires on 2026-12-15 (#1235); GPT-6.3 Astra is the recommended OpenAI id (#1263);
+  retired on 2026-12-15 (#1235); GPT-6.3 Astra is the recommended OpenAI id (#1263);
   `run_guard.sh` prefers a Python outside WindowsApps (#1025) and rejects a zero
   `ARS_PROBE_BOUND` (#1204), behind the fork's fast path; the run ledger keeps U+0085
   (#1229); held-out sets for the #1244 work.
@@ -76,6 +76,8 @@ under `Unreleased upstream changes after 3.24.4 (through 83c2308)`.
   examples (#1176). The fork ships no translated READMEs.
 
 ## [3.23.3] - 2026-11-23 — Upstream sync: v3.24.4 → 93d472e (citation re-check before Phase 7, Crossref disputed verdict, claim decomposition)
+
+> Merges 12 upstream commits (Imbad0202 `23807f9` → `93d472e`, after upstream v3.24.4) onto the fork's v3.23.2 baseline. **Adopted:** `academic-paper` `full` mode re-checks citations before Phase 7 when a revision round changed one (#1071, with formatter follow-ups #1143, #1152 and #1155); Phase 6 review inputs name the Corrected Draft (#1136); a `disputed` verdict when a Crossref retraction and reinstatement share the latest timestamp (#1150); an opt-in Claim Decomposition pass in `source_verification_agent` (#1128, #1133); the committee-correspondence pointer in `/ars-revision-coach` (#1123); and the `timeline_extraction_agent` enforcement fix (#1129). **Adapted:** upstream's Phase 5a is the fork's Phase 5, and reference ordering follows the target style instead of upstream's Chinese venue/locale rule. **Not merged:** the `abstract_bilingual_agent` rows and the Chinese-English mixed-format branch; the fork stays English-only.
 
 ### Upstream sync: v3.24.4 → `93d472e` (`23807f9..93d472e`, 12 commits)
 

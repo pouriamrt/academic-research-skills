@@ -186,5 +186,5 @@ Materials: Sprint Contract (Schema 20, v3.6.2+ for reviewers; Schema 20.1, v3.6.
 - **Suite version**: 3.23.6
 - **Last Updated**: 2026-12-18
 - **Author**: Pouria Mortezaagha
-- **Upstream**: Imbad0202 (merged through v3.24.6+ / commit f1300ab)
+- **Upstream**: Imbad0202 (merged through v3.24.6+ / commit 0fff1c6)
 - **License**: CC-BY-NC 4.0

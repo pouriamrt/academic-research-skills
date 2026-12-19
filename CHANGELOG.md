@@ -14,6 +14,15 @@ All notable changes to this project will be documented in this file.
 >
 > The blockquote directly under a release heading is that release's one-paragraph summary. Those summaries lived in `README.md` until 2026-09-15 and were moved here verbatim; `README.md` now keeps only the three most recent.
 
+## [Unreleased]
+
+### Upstream sync: `f1300aba` → `0fff1c6a` (2 commits)
+
+- **Adopted:** `scripts/adapters/zotero.py` reads a Better BibTeX JSON export, which is an
+  object with an `items` array, as well as a bare array (#1297); two `academic-paper`
+  Anti-Patterns rows, on side conclusions when tightening a passage and on reporting a
+  defect only with the two texts that conflict (#1244). Nothing was left out.
+
 ## [3.23.6] - 2026-12-18 — Upstream sync: 83c2308 → f1300aba (DOI registration checks, claim-source error section, short manuscript edits)
 
 ### Upstream sync: `83c2308` → `f1300aba` (72 commits, upstream v3.24.5 and v3.24.6)
@@ -306,7 +315,7 @@ update-available reminder. Files arriving from upstream were brought up to the
 fork's ruff gate (E741/E402/UP042) and the `datetime.timezone.utc` →
 `datetime.UTC` migration the fork's pyupgrade pass had already made.
 
-## Unreleased upstream changes after 3.24.6 (through f1300aba)
+## Unreleased upstream changes after 3.24.6 (through 0fff1c6a)
 
 ### Added
 
@@ -315,12 +324,14 @@ fork's ruff gate (E741/E402/UP042) and the `datetime.timezone.utc` →
 
 ### Changed
 
+- **Two Anti-Patterns rows in `academic-paper` for tightening and for defect reports (#1244).** Row 9 applies when acting on an authorized request from the user or a reviewer to tighten, focus, or shorten a passage. Side findings get no conclusions or implications of their own, the results, evidence, and limits the paper needs stay, and the user is told which side conclusions were removed or demoted. Row 10 applies when the manuscript is checked against a record the user supplied or chose. A mismatch is reported with the two texts that conflict. When the manuscript omits what the record requires, or the record lacks evidence it should provide for a claim, the report quotes the other side and says where the search was made. Without such quotes, no defect is reported and no edit is made, and a question to the user is allowed. Sound passages stay unchanged, and the user is told so. The rows sit only in the Anti-Patterns table of `academic-paper/SKILL.md`; no agent file changes. Prompt-level; no effect on runs is claimed.
 - **`.claude/CLAUDE.md` keeps the Key Additions of the latest release only.** The file had accumulated Key Additions sections dating back to v3.0 and was about 107 KB. Claude Code loads the whole file into every session started inside the checkout. The file now keeps the v3.24.6 section and points to `CHANGELOG.md` for earlier releases; it is about 18 KB. The cross-model verification note from the v3.0 section moves to a section of its own, because `scripts/check_reviewer_role_label.py` checks two of its sentences. The routing sections, the key rules, the pipeline, and the handoff protocol do not change. Some documents under `docs/design/` cite Key Additions sections that this file no longer has; `CHANGELOG.md` describes those releases. No effect on model behaviour is measured.
 - **The install-method list in the seven READMEs follows the method numbers in `docs/SETUP.md` (#1285).** The list named Plugin, project skills, global skills, claude.ai Project and repo clone, which did not map to the SETUP methods and left out Claude Cowork. It now names Method 0 to Method 4 by number, Cowork included (PR #1289 by @TanmayShah29). The last item is a note on existing Claude Science app imports and optional migration (Method 5), worded after a suggestion by @pinjun99. The count stays at five, since moving an app import is not a new install.
 - **The READMEs, SETUP Method 5, and `docs/CONTROL_AVAILABILITY.md` say that the standalone Claude Science app is closing (#1283).** Anthropic ends access to the app on December 16, 2026 (January 8, 2027 for Enterprise), and Claude Science continues inside Claude. The docs no longer tell readers to import ARS into the app. A reader who already did can choose to move it at claude.ai/move-claude-science, and on Team and Enterprise an admin may need to allow it and it may not yet be available for the organization. The move details come from Anthropic's migration FAQ, and ARS has not run the move. The README install lists count five installation methods, since moving an app import is not a new install. New installs on claude.ai or Claude Desktop point to the account marketplace in Method 0. ARS has not tested whether its skills or plugin load or run in Claude Science inside Claude. The Method 5 heading and its anchor are unchanged. The es-ES, ja-JP, ko-KR, pt-BR, and zh-CN paragraphs have not been reviewed by the locale contributors.
 
 ### Fixed
 
+- **The Zotero adapter reads a Better BibTeX JSON export (#1297).** `scripts/adapters/zotero.py` accepted only a top-level JSON array, but Better BibTeX writes its JSON export as an object with `config`, `version`, `collections` and `items`, so an export stopped with `expected top-level JSON array, got dict`. The adapter now reads the `items` array of that object, and a bare array of items still works. `scripts/adapters/README.md` named the export format as Better CSL JSON, whose CSL items the adapter rejects; it now names BetterBibTeX JSON. `zotero.py` goes to 1.1.2. The export used in the tests follows Better BibTeX's exporter; no export from a Zotero install was run. Code and test change.
 - **`sr-screener` reads the year from a Covidence CSV export.** Covidence names that column `Published Year`, which `srlib.parse_csv` didn't map, so every record from the export had no year: batch headers showed `n/a` for it, and none of the records could go into the literature corpus that `build_outputs.py` writes. Code and test change.
 - **The citation gate distinguishes DOI registration from index coverage (#1232).** The gate sends every nonmanual full DOI to doi.org (doiRA) and sends DataCite- or JaLC-registered DOIs to the corresponding agency's metadata API. Explicit non-registration now yields `lookup_verified: "false"` even if an index matches. A registered non-Crossref DOI yields `"true"` when agency metadata exactly matches a non-empty normalized title and matches the first author's family name, or when an independent index matches by DOI. Other non-Crossref registrations yield `"unresolvable"` for human verification, including inconclusive titles. Crossref registrations and registration outages use the existing index rules. Offline regression tests cover these cases with mocked responses.
 
